@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EC — Estúdio Central Brasileiro</title>
+
+    <meta name="description"
+        content="EC — Estúdio Central Brasileiro. Tecnologia, experiências digitais, jogos, música e inovação. Um novo jogo. Um novo futuro.">
+
+    <style>
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #030405;
+            color: #f5f5f5;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+
+        /* =========================================================
+           FUNDO
+        ========================================================= */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -5;
+
+            background:
+                radial-gradient(circle at 15% 15%, rgba(255,255,255,.07), transparent 20%),
+                radial-gradient(circle at 85% 25%, rgba(80,120,255,.08), transparent 25%),
+                radial-gradient(circle at 50% 85%, rgba(120,80,255,.06), transparent 25%),
+                #030405;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -3;
+            opacity: .65;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%,100% {
+                opacity: .15;
+                transform: scale(.7);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.4);
+            }
+        }
+
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            background: rgba(3,4,5,.68);
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        .nav {
+            max-width: 1400px;
+            margin: auto;
+
+            height: 72px;
+            padding: 0 35px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 4px;
+        }
+
+        .logo span {
+            color: #777;
+            font-weight: 400;
+        }
+
+        .menu {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .menu a {
+            color: #bdbdbd;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .menu a:hover {
+            color: white;
+        }
+
+        .nav-button {
+            padding: 10px 18px;
+            border-radius: 30px;
+
+            border: 1px solid rgba(255,255,255,.2);
+            background: rgba(255,255,255,.06);
+
+            color: white;
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+        .nav-button:hover {
+            background: white;
+            color: black;
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            position: relative;
+            overflow: hidden;
+
+            padding: 130px 20px 80px;
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 700px;
+            height: 700px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(circle,
+                rgba(255,255,255,.08),
+                rgba(100,100,255,.03) 40%,
+                transparent 70%);
+
+            filter: blur(10px);
+
+            animation: planet 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes planet {
+            from {
+                transform: scale(.9) translate(-40px,-20px);
+            }
+
+            to {
+                transform: scale(1.1) translate(40px,30px);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+
+            max-width: 1000px;
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 7px;
+            font-size: 12px;
+            color: #8d8d8d;
+
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(60px, 11vw, 150px);
+            line-height: .9;
+            letter-spacing: -7px;
+            font-weight: 800;
+
+            background: linear-gradient(
+                120deg,
+                #ffffff,
+                #777,
+                #ffffff
+            );
+
+            -webkit-background-clip: text;
+            color: transparent;
+
+            animation: titleIn 1.2s ease;
+        }
+
+        @keyframes titleIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+                filter: blur(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .hero h2 {
+            margin-top: 30px;
+
+            font-size: clamp(20px, 3vw, 35px);
+            font-weight: 300;
+
+            color: #cfcfcf;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 25px auto;
+
+            color: #858585;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 15px 25px;
+            border-radius: 40px;
+
+            border: 1px solid rgba(255,255,255,.2);
+
+            background: rgba(255,255,255,.06);
+
+            color: white;
+
+            cursor: pointer;
+
+            transition: .35s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            background: white;
+            color: black;
+        }
+
+        .btn.primary {
+            background: white;
+            color: black;
+        }
+
+        .btn.primary:hover {
+            background: #ddd;
+        }
+
+
+        /* =========================================================
+           SECTIONS
+        ========================================================= */
+
+        section {
+            max-width: 1400px;
+            margin: auto;
+            padding: 130px 35px;
+        }
+
+        .section-title {
+            max-width: 800px;
+            margin-bottom: 70px;
+        }
+
+        .section-title small {
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .section-title h2 {
+            margin-top: 15px;
+
+            font-size: clamp(40px, 6vw, 80px);
+            line-height: 1;
+
+            letter-spacing: -3px;
+        }
+
+        .section-title p {
+            margin-top: 25px;
+
+            color: #888;
+            line-height: 1.8;
+        }
+
+
+        /* =========================================================
+           EC UNIVERSO
+        ========================================================= */
+
+        .universe {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .card {
+            min-height: 380px;
+
+            padding: 35px;
+
+            border-radius: 28px;
+
+            border: 1px solid rgba(255,255,255,.09);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.08),
+                    rgba(255,255,255,.015)
+                );
+
+            position: relative;
+            overflow: hidden;
+
+            transition: .5s;
+        }
+
+        .card::before {
+            content: "";
+
+            position: absolute;
+            width: 250px;
+            height: 250px;
+
+            border-radius: 50%;
+
+            right: -100px;
+            top: -100px;
+
+            background: rgba(255,255,255,.05);
+
+            filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,255,255,.25);
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,.5);
+        }
+
+        .card-number {
+            color: #555;
+            font-size: 13px;
+            letter-spacing: 3px;
+        }
+
+        .card h3 {
+            margin-top: 100px;
+
+            font-size: 35px;
+            letter-spacing: -1px;
+        }
+
+        .card p {
+            color: #888;
+            margin-top: 15px;
+            line-height: 1.7;
+        }
+
+        .tag {
+            display: inline-block;
+
+            margin-top: 25px;
+            padding: 7px 12px;
+
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 20px;
+
+            font-size: 11px;
+            color: #aaa;
+        }
+
+
+        /* =========================================================
+           PRODUTOS
+        ========================================================= */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 18px;
+        }
+
+        .product {
+            min-height: 300px;
+
+            padding: 30px;
+
+            border-radius: 25px;
+
+            background: linear-gradient(
+                145deg,
+                #111,
+                #070707
+            );
+
+            border: 1px solid #1c1c1c;
+
+            transition: .4s;
+        }
+
+        .product:hover {
+            transform: translateY(-8px);
+            border-color: #444;
+        }
+
+        .product-icon {
+            font-size: 40px;
+            margin-bottom: 50px;
+        }
+
+        .product h3 {
+            font-size: 25px;
+        }
+
+        .product p {
+            margin-top: 10px;
+            color: #777;
+            line-height: 1.6;
+        }
+
+        .future-label {
+            margin-top: 25px;
+
+            display: inline-block;
+
+            font-size: 10px;
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            color: #777;
+        }
+
+
+        /* =========================================================
+           EC MANAGER
+        ========================================================= */
+
+        .manager {
+            min-height: 500px;
+
+            padding: 60px;
+
+            border-radius: 40px;
+
+            background:
+                radial-gradient(
+                    circle at 80% 20%,
+                    rgba(255,255,255,.1),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #111,
+                    #050505
+                );
+
+            border: 1px solid #222;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .manager h3 {
+            font-size: clamp(40px,6vw,75px);
+            letter-spacing: -4px;
+            max-width: 650px;
+        }
+
+        .manager p {
+            max-width: 600px;
+            color: #888;
+            line-height: 1.8;
+            margin-top: 25px;
+        }
+
+        .manager-screen {
+            position: absolute;
+
+            right: -100px;
+            bottom: -130px;
+
+            width: 600px;
+            height: 350px;
+
+            border-radius: 25px;
+
+            border: 1px solid #333;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #161616,
+                    #050505
+                );
+
+            transform: rotate(-8deg);
+
+            box-shadow:
+                0 40px 100px rgba(0,0,0,.8);
+        }
+
+        .manager-screen::after {
+            content: "EC MANAGER";
+
+            position: absolute;
+
+            top: 30px;
+            left: 30px;
+
+            color: #555;
+            letter-spacing: 4px;
+        }
+
+
+        /* =========================================================
+           ASSINATURA
+        ========================================================= */
+
+        .subscription {
+            text-align: center;
+
+            padding: 100px 30px;
+
+            border-radius: 40px;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(255,255,255,.08),
+                    transparent 55%
+                );
+
+            border: 1px solid rgba(255,255,255,.1);
+        }
+
+        .subscription h2 {
+            font-size: clamp(45px,7vw,90px);
+            letter-spacing: -4px;
+        }
+
+        .subscription p {
+            max-width: 600px;
+            margin: 25px auto;
+
+            color: #888;
+            line-height: 1.8;
+        }
+
+        .price {
+            font-size: 55px;
+            font-weight: 700;
+
+            margin: 35px 0 10px;
+        }
+
+        .price span {
+            font-size: 16px;
+            color: #777;
+        }
+
+        .future-box {
+            display: inline-block;
+
+            margin-top: 20px;
+
+            padding: 8px 15px;
+
+            border-radius: 30px;
+
+            border: 1px solid #292929;
+
+            color: #777;
+
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+
+        /* =========================================================
+           EC MUSIC
+        ========================================================= */
+
+        .music {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .music-box {
+            padding: 50px;
+
+            border-radius: 35px;
+
+            background: #090909;
+            border: 1px solid #1c1c1c;
+
+            min-height: 350px;
+        }
+
+        .music-box h3 {
+            font-size: 45px;
+            letter-spacing: -2px;
+        }
+
+        .music-box p {
+            color: #888;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+
+        /* =========================================================
+           EC X BIOSPHERE
+        ========================================================= */
+
+        .biosphere {
+            min-height: 700px;
+
+            border-radius: 50px;
+
+            padding: 70px;
+
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 70% 35%,
+                    rgba(90,100,255,.15),
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at 30% 70%,
+                    rgba(255,255,255,.06),
+                    transparent 25%
+                ),
+                #030406;
+
+            border: 1px solid rgba(255,255,255,.1);
+        }
+
+        .planet {
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            border-radius: 50%;
+
+            right: -100px;
+            top: 80px;
+
+            background:
+                radial-gradient(
+                    circle at 35% 30%,
+                    #777,
+                    #17191e 45%,
+                    #020204 70%
+                );
+
+            box-shadow:
+                -30px 20px 100px rgba(100,100,255,.15),
+                inset -50px -30px 100px #000;
+
+            animation: floatPlanet 8s infinite ease-in-out alternate;
+        }
+
+        @keyframes floatPlanet {
+            from {
+                transform: translateY(-10px);
+            }
+
+            to {
+                transform: translateY(20px);
+            }
+        }
+
+        .biosphere-content {
+            position: relative;
+            z-index: 2;
+
+            max-width: 650px;
+        }
+
+        .biosphere h2 {
+            font-size: clamp(50px,7vw,95px);
+            letter-spacing: -5px;
+            line-height: .95;
+        }
+
+        .biosphere p {
+            margin-top: 30px;
+            color: #888;
+            line-height: 1.8;
+        }
+
+        .biosphere-status {
+            display: inline-block;
+
+            margin-top: 35px;
+
+            padding: 10px 16px;
+
+            border: 1px solid #282828;
+
+            border-radius: 30px;
+
+            font-size: 11px;
+
+            letter-spacing: 2px;
+
+            color: #888;
+        }
+
+
+        /* =========================================================
+           LINHA DO TEMPO
+        ========================================================= */
+
+        .timeline {
+            position: relative;
+
+            border-left: 1px solid #252525;
+
+            margin-left: 20px;
+        }
+
+        .timeline-item {
+            padding: 0 0 70px 50px;
+
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+
+            position: absolute;
+
+            left: -5px;
+            top: 5px;
+
+            width: 9px;
+            height: 9px;
+
+            background: white;
+
+            border-radius: 50%;
+        }
+
+        .timeline-year {
+            font-size: 14px;
+
+            letter-spacing: 4px;
+
+            color: #777;
+        }
+
+        .timeline-item h3 {
+            margin-top: 12px;
+
+            font-size: 35px;
+        }
+
+        .timeline-item p {
+            margin-top: 10px;
+
+            max-width: 700px;
+
+            color: #777;
+            line-height: 1.8;
+        }
+
+
+        /* =========================================================
+           VISÃO
+        ========================================================= */
+
+        .vision {
+            text-align: center;
+            padding-bottom: 180px;
+        }
+
+        .vision h2 {
+            font-size: clamp(50px,9vw,130px);
+            letter-spacing: -7px;
+
+            line-height: .9;
+        }
+
+        .vision p {
+            max-width: 650px;
+
+            margin: 35px auto;
+
+            color: #777;
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+            border-top: 1px solid #151515;
+
+            padding: 70px 35px;
+
+            background: #020202;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: auto;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 40px;
+
+            flex-wrap: wrap;
+        }
+
+        .footer-logo {
+            font-size: 30px;
+
+            font-weight: 800;
+
+            letter-spacing: 4px;
+        }
+
+        footer p {
+            color: #555;
+
+            margin-top: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+
+            color: #777;
+            font-size: 13px;
+        }
+
+
+        /* =========================================================
+           MODAL
+        ========================================================= */
+
+        .modal {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 3000;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background: rgba(0,0,0,.8);
+
+            backdrop-filter: blur(20px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 700px;
+
+            padding: 50px;
+
+            border-radius: 30px;
+
+            background: #0b0b0b;
+
+            border: 1px solid #292929;
+
+            position: relative;
+
+            animation: modalIn .4s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(.95) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-content h2 {
+            font-size: 45px;
+        }
+
+        .modal-content p {
+            margin-top: 20px;
+
+            color: #888;
+            line-height: 1.8;
+        }
+
+        .close {
+            position: absolute;
+
+            right: 25px;
+            top: 20px;
+
+            background: none;
+            border: none;
+
+            color: #777;
+
+            font-size: 25px;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================================================
+           RESPONSIVO
+        ========================================================= */
+
+        @media(max-width: 1000px) {
+
+            .menu {
+                display: none;
+            }
+
+            .universe {
+                grid-template-columns: 1fr;
+            }
+
+            .products {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .music {
+                grid-template-columns: 1fr;
+            }
+
+            .manager-screen {
+                opacity: .25;
+            }
+
+            .planet {
+                opacity: .4;
+            }
+        }
+
+        @media(max-width: 650px) {
+
+            .nav {
+                padding: 0 20px;
+            }
+
+            .nav-button {
+                display: none;
+            }
+
+            section {
+                padding: 90px 20px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .manager,
+            .biosphere,
+            .music-box {
+                padding: 30px;
+            }
+
+            .hero h1 {
+                letter-spacing: -4px;
+            }
+
+            .biosphere h2 {
+                letter-spacing: -3px;
+            }
+
+            .planet {
+                width: 300px;
+                height: 300px;
+
+                right: -100px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     ESTRELAS
+========================================================= -->
+
+<div class="stars" id="stars"></div>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header>
+
+    <nav class="nav">
+
+        <a href="#inicio" class="logo">
+            EC<span>.</span>
+        </a>
+
+        <ul class="menu">
+
+            <li>
+                <a href="#universo">Universo EC</a>
+            </li>
+
+            <li>
+                <a href="#produtos">Tecnologia</a>
+            </li>
+
+            <li>
+                <a href="#projetos">Projetos</a>
+            </li>
+
+            <li>
+                <a href="#biosphere">EC X</a>
+            </li>
+
+            <li>
+                <a href="#historia">História</a>
+            </li>
+
+        </ul>
+
+        <button class="nav-button" onclick="openModal('contato')">
+            Explorar
+        </button>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<main>
+
+<section class="hero" id="inicio">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            Estúdio Central Brasileiro
+        </div>
+
+        <h1>EC</h1>
+
+        <h2>
+            Um novo jogo.<br>
+            Um novo futuro.
+        </h2>
+
+        <p>
+            Um ecossistema brasileiro criado para desenvolver
+            tecnologia, experiências digitais, jogos, música e,
+            no futuro, explorar novos horizontes científicos.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button
+                class="btn primary"
+                onclick="scrollToSection('universo')">
+
+                Conheça a EC
+
+            </button>
+
+            <button
+                class="btn"
+                onclick="scrollToSection('biosphere')">
+
+                Nossa visão
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     UNIVERSO EC
+========================================================= -->
+
+<section id="universo">
+
+    <div class="section-title">
+
+        <small>O universo EC</small>
+
+        <h2>
+            Uma empresa.<br>
+            Muitos mundos.
+        </h2>
+
+        <p>
+            A EC nasceu com uma ideia simples e foi evoluindo
+            para um ecossistema de tecnologia, criatividade,
+            entretenimento e inovação.
+        </p>
+
+    </div>
+
+
+    <div class="universe">
+
+        <article class="card">
+
+            <div class="card-number">01 / EC</div>
+
+            <h3>
+                Tecnologia
+            </h3>
+
+            <p>
+                Sistemas, aplicativos, experiências digitais
+                e futuros produtos tecnológicos.
+            </p>
+
+            <span class="tag">
+                EC — PRINCIPAL
+            </span>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="card-number">02 / EC</div>
+
+            <h3>
+                Games
+            </h3>
+
+            <p>
+                Jogos e experiências interativas fazem parte
+                das origens e do futuro da EC.
+            </p>
+
+            <span class="tag">
+                ENTRETENIMENTO
+            </span>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="card-number">03 / EC</div>
+
+            <h3>
+                Produtos
+            </h3>
+
+            <p>
+                A visão futura inclui dispositivos, acessórios
+                e produtos tecnológicos de alto nível.
+            </p>
+
+            <span class="tag">
+                FUTURO
+            </span>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     TECNOLOGIA
+========================================================= -->
+
+<section id="produtos">
+
+    <div class="section-title">
+
+        <small>EC technology</small>
+
+        <h2>
+            Construindo<br>
+            experiências.
+        </h2>
+
+        <p>
+            A EC pretende desenvolver produtos e serviços
+            tecnológicos que façam parte de um mesmo ecossistema.
+        </p>
+
+    </div>
+
+
+    <div class="products">
+
+
+        <article class="product">
+
+            <div class="product-icon">◈</div>
+
+            <h3>
+                Smartphones
+            </h3>
+
+            <p>
+                Conceito de futuros dispositivos móveis EC.
+            </p>
+
+            <span class="future-label">
+                Projeto futuro
+            </span>
+
+        </article>
+
+
+        <article class="product">
+
+            <div class="product-icon">⌁</div>
+
+            <h3>
+                Áudio
+            </h3>
+
+            <p>
+                Fones e experiências de áudio dentro
+                do futuro ecossistema EC.
+            </p>
+
+            <span class="future-label">
+                Projeto futuro
+            </span>
+
+        </article>
+
+
+        <article class="product">
+
+            <div class="product-icon">□</div>
+
+            <h3>
+                Design
+            </h3>
+
+            <p>
+                Produtos, móveis e experiências físicas
+                com linguagem futurista.
+            </p>
+
+            <span class="future-label">
+                Projeto futuro
+            </span>
+
+        </article>
+
+
+        <article class="product">
+
+            <div class="product-icon">∞</div>
+
+            <h3>
+                EC OS
+            </h3>
+
+            <p>
+                Uma visão futura de integração entre
+                os diferentes serviços da EC.
+            </p>
+
+            <span class="future-label">
+                Conceito
+            </span>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     EC MANAGER
+========================================================= -->
+
+<section id="projetos">
+
+    <div class="section-title">
+
+        <small>Ecossistema digital</small>
+
+        <h2>
+            Ferramentas<br>
+            para criar.
+        </h2>
+
+    </div>
+
+
+    <div class="manager">
+
+        <div>
+
+            <h3>
+                EC Manager
+            </h3>
+
+            <p>
+                Um sistema de gerenciamento pensado para fazer
+                parte do ecossistema EC, centralizando ferramentas,
+                projetos e operações.
+            </p>
+
+            <button
+                class="btn"
+                style="margin-top:35px"
+                onclick="openModal('manager')">
+
+                Conhecer o EC Manager
+
+            </button>
+
+        </div>
+
+        <div class="manager-screen"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     ASSINATURA
+========================================================= -->
+
+<section>
+
+    <div class="subscription">
+
+        <div class="section-title"
+             style="margin:0 auto 20px;">
+
+            <small>
+                EC Membership
+            </small>
+
+            <h2>
+                Assinaturas.
+            </h2>
+
+            <p>
+                Uma experiência de assinatura planejada
+                para conectar usuários ao futuro ecossistema EC.
+            </p>
+
+        </div>
+
+
+        <div class="price">
+            R$ 24,90
+            <span>/mês</span>
+        </div>
+
+
+        <button
+            class="btn primary"
+            onclick="openModal('assinatura')">
+
+            Conhecer assinatura
+
+        </button>
+
+
+        <div class="future-box">
+            Disponível futuramente
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     EC MUSIC
+========================================================= -->
+
+<section>
+
+    <div class="section-title">
+
+        <small>EC Music</small>
+
+        <h2>
+            Música também<br>
+            faz parte da EC.
+        </h2>
+
+        <p>
+            A EC também possui uma visão voltada para música,
+            criatividade e desenvolvimento de experiências digitais.
+        </p>
+
+    </div>
+
+
+    <div class="music">
+
+
+        <article class="music-box">
+
+            <h3>
+                EC Music
+            </h3>
+
+            <p>
+                Um núcleo voltado para experiências musicais,
+                projetos digitais e futuras iniciativas dentro
+                do universo EC.
+            </p>
+
+            <span class="future-label">
+                EC — MÚSICA
+            </span>
+
+        </article>
+
+
+        <article class="music-box">
+
+            <h3>
+                Fire & Worship Music
+            </h3>
+
+            <p>
+                A EC também apoia o desenvolvimento do aplicativo
+                da Fire & Worship Music, contribuindo com tecnologia
+                e desenvolvimento digital.
+            </p>
+
+            <span class="future-label">
+                APOIO / DESENVOLVIMENTO
+            </span>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     TRIVID3D + JOGO
+========================================================= -->
+
+<section>
+
+    <div class="section-title">
+
+        <small>Projetos em desenvolvimento</small>
+
+        <h2>
+            Ideias que<br>
+            estão nascendo.
+        </h2>
+
+    </div>
+
+
+    <div class="products">
+
+
+        <article class="product">
+
+            <div class="product-icon">◉</div>
+
+            <h3>
+                Trivid3D
+            </h3>
+
+            <p>
+                Aplicativo da EC atualmente em desenvolvimento.
+            </p>
+
+            <span class="future-label">
+                EM DESENVOLVIMENTO
+            </span>
+
+        </article>
+
+
+        <article class="product">
+
+            <div class="product-icon">✦</div>
+
+            <h3>
+                Alimente o Nhac
+            </h3>
+
+            <p>
+                Jogo infantil dentro do universo de projetos
+                da EC.
+            </p>
+
+            <span class="future-label">
+                GAME / EC
+            </span>
+
+        </article>
+
+
+        <article class="product">
+
+            <div class="product-icon">✧</div>
+
+            <h3>
+                Novos jogos
+            </h3>
+
+            <p>
+                A EC continuará explorando novas experiências
+                interativas e jogos.
+            </p>
+
+            <span class="future-label">
+                FUTURO
+            </span>
+
+        </article>
+
+
+        <article class="product">
+
+            <div class="product-icon">+</div>
+
+            <h3>
+                Novas ideias
+            </h3>
+
+            <p>
+                O ecossistema continuará evoluindo conforme
+                novos projetos forem desenvolvidos.
+            </p>
+
+            <span class="future-label">
+                EM EVOLUÇÃO
+            </span>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     EC X BIOSPHERE
+========================================================= -->
+
+<section id="biosphere">
+
+    <div class="biosphere">
+
+        <div class="planet"></div>
+
+        <div class="biosphere-content">
+
+            <div class="eyebrow">
+                Visão de futuro
+            </div>
+
+            <h2>
+                EC X_<br>
+                BIOSPHERE
+            </h2>
+
+            <p>
+                Uma visão futura da EC dedicada a astronomia,
+                astrobiologia, ciência, exploração espacial e
+                novas fronteiras do conhecimento.
+            </p>
+
+            <p>
+                A EC X_Biosphere representa uma ambição de longo
+                prazo: levar a evolução da empresa para além
+                da tecnologia cotidiana e, futuramente, explorar
+                o espaço.
+            </p>
+
+            <span class="biosphere-status">
+                FUTURA AGÊNCIA ESPACIAL
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     HISTÓRIA
+========================================================= -->
+
+<section id="historia">
+
+    <div class="section-title">
+
+        <small>EC timeline</small>
+
+        <h2>
+            Uma ideia.<br>
+            Uma evolução.
+        </h2>
+
+        <p>
+            A EC não começou como uma grande empresa.
+            Começou como uma ideia e foi evoluindo ao longo dos anos.
+        </p>
+
+    </div>
+
+
+    <div class="timeline">
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-year">
+                2020
+            </div>
+
+            <h3>
+                O começo
+            </h3>
+
+            <p>
+                A primeira ideia da EC surgiu inicialmente
+                ligada à criação de jogos.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-year">
+                2023
+            </div>
+
+            <h3>
+                O lançamento
+            </h3>
+
+            <p>
+                A EC começa uma nova etapa e passa a desenvolver
+                sua identidade como projeto.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-year">
+                2025
+            </div>
+
+            <h3>
+                EC X_Biosphere
+            </h3>
+
+            <p>
+                Surge a ideia da EC X_Biosphere como visão futura
+                voltada para astronomia, astrobiologia e exploração espacial.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-year">
+                2026
+            </div>
+
+            <h3>
+                Evolução
+            </h3>
+
+            <p>
+                A EC amplia sua visão para tecnologia, jogos,
+                música, aplicativos, sistemas e novos projetos.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-year">
+                FUTURO
+            </div>
+
+            <h3>
+                Além da Terra
+            </h3>
+
+            <p>
+                O grande objetivo de longo prazo é transformar
+                a EC X_Biosphere em uma iniciativa espacial,
+                científica e tecnológica.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FUNDADOR
+========================================================= -->
+
+<section>
+
+    <div class="vision">
+
+        <div class="eyebrow">
+            Fundador
+        </div>
+
+        <h2>
+            Jorge Luiz<br>
+            de Toledo Neto
+        </h2>
+
+        <p>
+            A EC nasceu de uma ideia que começou pequena,
+            evoluiu com o tempo e continua olhando para
+            possibilidades cada vez maiores.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     VISÃO FINAL
+========================================================= -->
+
+<section>
+
+    <div class="vision">
+
+        <div class="eyebrow">
+            O futuro está apenas começando
+        </div>
+
+        <h2>
+            UM NOVO JOGO.<br>
+            UM NOVO FUTURO.
+        </h2>
+
+        <p>
+            Da criação de jogos à tecnologia.
+            Da tecnologia à ciência.
+            E, um dia, talvez da Terra para além dela.
+        </p>
+
+        <button
+            class="btn primary"
+            onclick="openModal('visao')">
+
+            Explorar nossa visão
+
+        </button>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <div class="footer-inner">
+
+        <div>
+
+            <div class="footer-logo">
+                EC.
+            </div>
+
+            <p>
+                Estúdio Central Brasileiro
+            </p>
+
+            <p>
+                © 2026 EC. Todos os direitos reservados.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="#inicio">
+                Início
+            </a>
+
+            <a href="#universo">
+                Universo
+            </a>
+
+            <a href="#projetos">
+                Projetos
+            </a>
+
+            <a href="#biosphere">
+                EC X
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================================
+     MODAL
+========================================================= -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <button
+            class="close"
+            onclick="closeModal()">
+            ×
+        </button>
+
+        <div id="modal-content"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* =========================================================
+   ESTRELAS
+========================================================= */
+
+const starsContainer =
+    document.getElementById("stars");
+
+for (let i = 0; i < 180; i++) {
+
+    const star =
+        document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left =
+        Math.random() * 100 + "%";
+
+    star.style.top =
+        Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 4 + "s";
+
+    star.style.opacity =
+        Math.random();
+
+    starsContainer.appendChild(star);
+}
+
+
+/* =========================================================
+   SCROLL
+========================================================= */
+
+function scrollToSection(id) {
+
+    const section =
+        document.getElementById(id);
+
+    if (!section) return;
+
+    section.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+const modal =
+    document.getElementById("modal");
+
+const modalContent =
+    document.getElementById("modal-content");
+
+
+function openModal(type) {
+
+    let content = "";
+
+
+    if (type === "contato") {
+
+        content = `
+
+            <div class="eyebrow">
+                EC
+            </div>
+
+            <h2>
+                Explore o universo EC.
+            </h2>
+
+            <p>
+                Aqui você encontrará a visão da EC,
+                seus projetos atuais, iniciativas em
+                desenvolvimento e os planos para o futuro.
+            </p>
+
+            <button
+                class="btn primary"
+                style="margin-top:30px"
+                onclick="closeModal()">
+
+                Continuar explorando
+
+            </button>
+
+        `;
+
+    }
+
+
+    if (type === "manager") {
+
+        content = `
+
+            <div class="eyebrow">
+                EC TECHNOLOGY
+            </div>
+
+            <h2>
+                EC Manager
+            </h2>
+
+            <p>
+                O EC Manager é um sistema de gerenciamento
+                pensado para integrar diferentes operações,
+                projetos e ferramentas dentro do ecossistema EC.
+            </p>
+
+            <div class="future-box">
+                Projeto em desenvolvimento
+            </div>
+
+        `;
+
+    }
+
+
+    if (type === "assinatura") {
+
+        content = `
+
+            <div class="eyebrow">
+                EC MEMBERSHIP
+            </div>
+
+            <h2>
+                R$ 24,90
+            </h2>
+
+            <p>
+                A assinatura EC é uma proposta futura para
+                oferecer uma experiência conectada aos serviços,
+                conteúdos, aplicativos e benefícios do ecossistema.
+            </p>
+
+            <div class="future-box">
+                Assinatura futura
+            </div>
+
+        `;
+
+    }
+
+
+    if (type === "visao") {
+
+        content = `
+
+            <div class="eyebrow">
+                EC X_BIOSPHERE
+            </div>
+
+            <h2>
+                Pensar além.
+            </h2>
+
+            <p>
+                A EC X_Biosphere é uma visão de longo prazo
+                para astronomia, astrobiologia, ciência,
+                tecnologia espacial e exploração do universo.
+            </p>
+
+            <p>
+                Não é uma agência espacial atualmente.
+                É uma visão futura daquilo que a EC pretende
+                construir ao longo de sua evolução.
+            </p>
+
+            <div class="future-box">
+                Visão de longo prazo
+            </div>
+
+        `;
+
+    }
+
+
+    modalContent.innerHTML =
+        content;
+
+    modal.classList.add("active");
+}
+
+
+function closeModal() {
+
+    modal.classList.remove("active");
+
+}
+
+
+modal.addEventListener(
+    "click",
+    function(event) {
+
+        if (event.target === modal) {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   ESC PARA FECHAR
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   REVEAL AO ROLAR
+========================================================= */
+
+const revealElements =
+    document.querySelectorAll(
+        ".card, .product, .manager, .music-box, .biosphere, .timeline-item"
+    );
+
+
+const observer =
+    new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.style.opacity = "1";
+
+                    entry.target.style.transform =
+                        "translateY(0)";
+
+                }
+
+            });
+
+        },
+        {
+            threshold: .1
+        }
+    );
+
+
+revealElements.forEach(element => {
+
+    element.style.opacity = "0";
+
+    element.style.transform =
+        "translateY(35px)";
+
+    element.style.transition =
+        "opacity .8s ease, transform .8s ease";
+
+    observer.observe(element);
+
+});
+
+
+</script>
+
+</body>
+</html>
